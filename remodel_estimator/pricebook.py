@@ -112,7 +112,9 @@ def price_book_from_dict(data: dict[str, Any]) -> PriceBook:
             labor=labor,
             materials=materials,
         )
-    except (KeyError, TypeError, AttributeError) as exc:
+    except PriceBookError:
+        raise
+    except (KeyError, TypeError, AttributeError, ValueError, OverflowError) as exc:
         raise PriceBookError(f"price book is malformed: {exc!r}") from exc
 
 
