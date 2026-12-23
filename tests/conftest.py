@@ -3,8 +3,10 @@ import json
 import pytest
 
 from remodel_estimator.catalog import load_catalog
+from remodel_estimator.models import parse_scope
 from remodel_estimator.paths import DEFAULT_PRICE_BOOK, EXAMPLES_DIR
 from remodel_estimator.pricebook import price_book_from_dict
+from remodel_estimator.takeoff import build_tasks, material_takeoff
 
 
 @pytest.fixture(scope="session")
@@ -36,3 +38,8 @@ def one_room(items, **room):
     base.update(room)
     base["work_items"] = items
     return {"project": "Test project", "rooms": [base]}
+
+
+def takeoff_for(scope_data, catalog):
+    tasks = build_tasks(parse_scope(scope_data, catalog), catalog)
+    return {line.sku: line for line in material_takeoff(tasks, catalog.trades())}

@@ -68,6 +68,9 @@ def write_text(path: Path, text: str) -> None:
 def build(out_dir: Path = DEFAULT_OUT) -> dict[str, dict]:
     """Write the static site into out_dir (replacing it) and return the estimates used."""
     estimates = build_estimates()
+    resolved = out_dir.resolve()
+    if any(src.is_relative_to(resolved) for src in (ROOT, SITE_SRC, SHARED_STYLE)):
+        raise SystemExit(f"refusing to replace {resolved}: it contains project sources")
     if out_dir.exists():
         shutil.rmtree(out_dir)
     (out_dir / "data").mkdir(parents=True)

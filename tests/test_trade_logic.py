@@ -11,14 +11,8 @@ from remodel_estimator.catalog import CatalogError, catalog_from_dict
 from remodel_estimator.models import Room, ScopeError, parse_scope
 from remodel_estimator.paths import DEFAULT_CATALOG, REPO_ROOT
 from remodel_estimator.report import render_text
-from remodel_estimator.takeoff import build_tasks, material_takeoff
 
-from .conftest import one_room
-
-
-def takeoff_for(scope_data, catalog):
-    tasks = build_tasks(parse_scope(scope_data, catalog), catalog)
-    return {line.sku: line for line in material_takeoff(tasks, catalog.trades())}
+from .conftest import one_room, takeoff_for
 
 
 def stage_steps(est, room=None):

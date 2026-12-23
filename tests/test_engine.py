@@ -9,14 +9,9 @@ from remodel_estimator.models import parse_scope
 from remodel_estimator.pricebook import price_book_from_dict
 from remodel_estimator.pricing import money
 from remodel_estimator.sequencing import build_schedule, duration_days
-from remodel_estimator.takeoff import build_tasks, material_takeoff, whole_units
+from remodel_estimator.takeoff import build_tasks, whole_units
 
-from .conftest import one_room
-
-
-def takeoff_for(scope_data, catalog):
-    tasks = build_tasks(parse_scope(scope_data, catalog), catalog)
-    return {line.sku: line for line in material_takeoff(tasks, catalog.trades())}
+from .conftest import one_room, takeoff_for
 
 
 def step_map(est):

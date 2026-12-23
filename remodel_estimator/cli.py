@@ -57,7 +57,7 @@ def cmd_estimate(args: argparse.Namespace) -> int:
     except OSError as exc:
         print(f"error: cannot read scope file: {exc}", file=sys.stderr)
         return 2
-    except json.JSONDecodeError as exc:
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         print(f"error: {path} is not valid JSON: {exc}", file=sys.stderr)
         return 2
     try:
